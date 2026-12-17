@@ -2,33 +2,38 @@ const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#site-navigation");
 
 if (menuButton && navigation) {
-  const closeMenu = () => {
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation menu");
-    navigation.classList.remove("is-open");
+  const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+
+  const setMenu = (open) => {
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    navigation.classList.toggle("is-open", open);
   };
 
-  menuButton.addEventListener("click", () => {
-    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isExpanded));
-    menuButton.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
-    navigation.classList.toggle("is-open", !isExpanded);
-  });
+  menuButton.addEventListener("click", () => setMenu(!isOpen()));
 
   navigation.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLAnchorElement) {
-      closeMenu();
-    }
+    if (event.target.closest("a")) setMenu(false);
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMenu();
+    if (event.key === "Escape" && isOpen()) {
+      setMenu(false);
       menuButton.focus();
     }
   });
 
-  document.querySelectorAll("[data-unavailable-link]").forEach((link) => {
-    link.addEventListener("click", (event) => event.preventDefault());
+  document.addEventListener("click", (event) => {
+    if (isOpen() && !navigation.contains(event.target) && !menuButton.contains(event.target)) {
+      setMenu(false);
+    }
+  });
+
+  window.matchMedia("(min-width: 1000px)").addEventListener("change", (e) => {
+    if (e.matches) setMenu(false);
   });
 }
+
+document.querySelectorAll("[data-unavailable-link]").forEach((link) => {
+  link.addEventListener("click", (event) => event.preventDefault());
+});

@@ -207,12 +207,14 @@ iframe {
 
 .button--primary {
   background: var(--orange);
-  color: var(--white);
+  border: 2px solid var(--orange);
+  color: #000000;
 }
 
 .button--primary:hover {
-  background: var(--orange-hover);
-  color: var(--white);
+  background: var(--white);
+  border-color: var(--orange);
+  color: #B45309;
 }
 
 .button--outline-light {
