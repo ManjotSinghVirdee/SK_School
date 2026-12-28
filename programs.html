@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore early learning, elementary and middle school programs, teaching methods, and curriculum at Singh &amp; Kaur Private School in Riverside, California.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Programs | Singh &amp; Kaur Private School">
+  <meta property="og:description" content="Explore early learning, elementary and middle school programs, teaching methods, and curriculum at Singh &amp; Kaur Private School in Riverside, California.">
+  <meta property="og:url" content="https://manjotsinghvirdee.github.io/SK_School/programs.html">
+  <meta name="theme-color" content="#1E4D2B">
+  <!-- TODO: Replace the empty favicon placeholder with the finished school favicon. -->
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .milestone-ladder-scale {
+      display: grid;
+      max-width: 900px;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 1rem;
+      align-items: center;
+      margin: 0 auto 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .milestone-ladder-scale span:nth-child(2) {
+      text-align: right;
+    }
+
+    .milestone-ladder-gradient {
+      grid-column: 1 / -1;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--forest), var(--gold));
+    }
+
+    .milestone-ladder-steps {
+      display: grid;
+      max-width: 900px;
+      gap: 0.8rem;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+    }
+
+    .milestone-ladder-step {
+      min-width: 0;
+      padding: 0.9rem 1rem;
+      border: 0;
+      border-left: 4px solid var(--forest);
+      border-radius: 0;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .milestone-ladder-step strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+
+    .milestone-ladder-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .milestone-ladder-step:nth-child(2) {
+      border-left-color: #41723E;
+    }
+
+    .milestone-ladder-step:nth-child(3) {
+      border-left-color: #69934C;
+    }
+
+    .milestone-ladder-step:nth-child(4) {
+      border-left-color: #91AA5B;
+    }
+
+    .milestone-ladder-step:nth-child(5) {
+      border-left-color: #B8B66A;
+    }
+
+    .milestone-ladder-step:nth-child(6) {
+      border-left-color: var(--gold);
+    }
+
+    .milestone-card-note {
+      margin: -1.5rem 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .milestone-certificate {
+      max-width: 760px;
+      margin-inline: auto;
+      padding: 1.35rem;
+      border: 1px solid var(--gold);
+      background: var(--white);
+    }
+
+    .milestone-certificate h3 {
+      margin: 0 0 0.75rem;
+      color: var(--forest);
+      font-family: var(--serif);
+      font-size: 2rem;
+    }
+
+    .milestone-subject {
+      display: inline-block;
+      margin: 0 0 1rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .milestone-certificate-details {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0 0 1rem;
+    }
+
+    .milestone-certificate-details p {
+      margin: 0;
+    }
+
+    .milestone-certificate-steps {
+      display: grid;
+      gap: 0.35rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .milestone-certificate-signoff {
+      margin: 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .resource-tag {
+      display: inline-block;
+      margin: 0 0 0.5rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .resource-card-copy {
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .student-work-grid {
+      display: grid;
+      max-width: 1000px;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-inline: auto;
+    }
+
+    .student-work-card {
+      padding: 0.75rem;
+    }
+
+    .student-video-placeholder {
+      display: flex;
+      aspect-ratio: 16 / 9;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border-radius: 4px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .student-video-play {
+      display: inline-grid;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--white);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 759px) {
+      .milestone-ladder-step:nth-child(2) {
+        margin-left: 8px;
+        width: calc(100% - 8px);
+      }
+
+      .milestone-ladder-step:nth-child(3) {
+        margin-left: 16px;
+        width: calc(100% - 16px);
+      }
+
+      .milestone-ladder-step:nth-child(4) {
+        margin-left: 24px;
+        width: calc(100% - 24px);
+      }
+
+      .milestone-ladder-step:nth-child(5) {
+        margin-left: 32px;
+        width: calc(100% - 32px);
+      }
+
+      .milestone-ladder-step:nth-child(6) {
+        margin-left: 40px;
+        width: calc(100% - 40px);
+      }
+    }
+
+    @media (min-width: 760px) {
+      .milestone-ladder-step:nth-child(2) {
+        margin-left: 3%;
+        width: 97%;
+      }
+
+      .milestone-ladder-step:nth-child(3) {
+        margin-left: 6%;
+        width: 94%;
+      }
+
+      .milestone-ladder-step:nth-child(4) {
+        margin-left: 9%;
+        width: 91%;
+      }
+
+      .milestone-ladder-step:nth-child(5) {
+        margin-left: 12%;
+        width: 88%;
+      }
+
+      .milestone-ladder-step:nth-child(6) {
+        margin-left: 15%;
+        width: 85%;
+      }
+
+      .student-work-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+    }
+  </style>
+  <title>Programs | Singh &amp; Kaur Private School</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- TODO: Replace the text wordmark with the finished school logo when available. -->
+      <a class="wordmark" href="index.html" aria-label="Singh &amp; Kaur Private School home">
+        <span class="wordmark-name">Singh &amp; Kaur</span>
+        <span class="wordmark-subtitle">PRIVATE SCHOOL</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
+        <a href="about.html">About Us</a>
+        <a href="programs.html" aria-current="page">Programs</a>
+        <a href="index.html#events">Events</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="button button--primary nav-preregister" href="index.html#preregister">Preregister</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section programs-section" id="programs" aria-labelledby="programs-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">A PLACE TO GROW</p>
+          <h1 id="programs-title">Our Programs</h1>
+          <span class="heading-rule" aria-hidden="true"></span>
+        </div>
+        <div class="program-grid">
+          <article class="card program-card program-card--early">
+            <p class="program-kicker">18 MONTHS–4 YEARS</p>
+            <h3>Early Learning Program</h3>
+            <p class="program-age">Ages 18 months to 4 years.</p>
+            <p>A nurturing start where our youngest learners build curiosity, confidence, and kindness through play, exploration, and caring routines.</p>
+            <p class="muted-note">Program details coming soon.</p>
+          </article>
+          <article class="card program-card">
+            <p class="program-kicker">KINDERGARTEN–GRADE 8</p>
+            <h3>Elementary &amp; Middle School</h3>
+            <p class="program-age">Kindergarten through 8th Grade.</p>
+            <p>A rigorous, inquiry-based education that develops strong academic skills alongside the virtue and character to use them well.</p>
+          </article>
+        </div>
+        <div class="programs-teach-link">
+          <a href="#what-we-teach">See everything we teach →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft philosophy-section" aria-label="How we teach">
+      <div class="section-inner">
+        <div class="teaching-note">
+          <h2>How we teach</h2>
+          <p>Our pedagogy reflects this understanding. We use an Inquiry-Based Learning model, moving students gradually from structured investigation toward full independent inquiry as they mature.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="milestone-ladder" aria-labelledby="milestone-ladder-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">HOW EVERY MILESTONE IS LEARNED</p>
+          <h2 id="milestone-ladder-title">The Milestone Ladder</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+          <p class="section-intro">Every milestone, in every subject, climbs the same six steps, from learning with a teacher to learning on your own.</p>
+        </div>
+        <div class="milestone-ladder-scale" aria-label="Teacher leads to student leads">
+          <span>Teacher leads</span>
+          <span>Student leads</span>
+          <span class="milestone-ladder-gradient" aria-hidden="true"></span>
+        </div>
+        <ol class="milestone-ladder-steps">
+          <li class="card milestone-ladder-step">
+            <strong>Learn the tools</strong>
+            <p>Teacher shows ("I do")</p>
+          </li>
+          <li class="card milestone-ladder-step">
+            <strong>Learn the techniques</strong>
+            <p>Teacher demonstrates ("I do")</p>
+          </li>
+          <li class="card milestone-ladder-step">
+            <strong>Practice with guidance</strong>
+            <p>Side by side ("We do")</p>
+          </li>
+          <li class="card milestone-ladder-step">
+            <strong>Teach with guidance</strong>
+            <p>Student teaches a newer learner ("You do it together")</p>
+          </li>
+          <li class="card milestone-ladder-step">
+            <strong>Do it alone, then review</strong>
+            <p>Teacher reviews afterward ("You do")</p>
+          </li>
+          <li class="card milestone-ladder-step">
+            <strong>Self-learn</strong>
+            <p>Apply and evaluate on your own</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="milestone-card" aria-labelledby="milestone-card-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">A SAMPLE MILESTONE</p>
+          <h2 id="milestone-card-title">Milestone Card</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+        </div>
+        <p class="milestone-card-note">Sample only. Our curriculum designer is refining this card.</p>
+        <!-- TODO: Curriculum designer to edit this sample. -->
+        <article class="card milestone-certificate">
+          <h3>Milestone: Pie Crust</h3>
+          <p class="milestone-subject">Cooking</p>
+          <div class="milestone-certificate-details">
+            <p><strong>Tools:</strong> rolling pin, pastry cutter, pie dish, oven</p>
+            <p><strong>Techniques:</strong> cutting in butter, rolling evenly, crimping</p>
+          </div>
+          <ul class="milestone-certificate-steps">
+            <li>☐ Learn the tools</li>
+            <li>☐ Learn the techniques</li>
+            <li>☐ Practice with guidance</li>
+            <li>☐ Teach a younger student</li>
+            <li>☐ Bake alone, then review</li>
+            <li>☐ Create your own crust</li>
+          </ul>
+          <p class="milestone-certificate-signoff">Teacher sign-off: ____________</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="what-we-teach" aria-labelledby="what-we-teach-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">OUR CURRICULUM</p>
+          <h2 id="what-we-teach-title">What We Teach</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+        </div>
+        <div class="card curriculum-card">
+          <dl class="curriculum-list">
+            <div><dt>Core academics: </dt><dd>mathematics, reading, science, history, STEM and technology</dd></div>
+            <div><dt>Languages: </dt><dd>Punjabi, French and Spanish</dd></div>
+            <div class="curriculum-line"><dt>Gurbani and Gurmukhi</dt></div>
+            <div><dt>Practical arts: </dt><dd>makerspace (tools, building and design), cooking and home education</dd></div>
+            <div><dt>Character and community: </dt><dd>etiquette and world history</dd></div>
+            <div><dt>Enrichment (in the school day or as after-school programs): </dt><dd>coding, robotics, chess, sewing, knitting and field hockey</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="resource-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">CURRICULUM RESOURCES</p>
+          <h2 id="resource-title">Curriculum Resources We Use</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+          <p class="section-intro">We draw on carefully chosen outside resources to support our students' learning.</p>
+        </div>
+        <a class="card program-card program-link-card" href="https://www.classcrunchlabs.org/home" target="_blank" rel="noopener noreferrer">
+          <span class="resource-tag">Outside resource</span>
+          <h3>Class CrunchLabs</h3>
+          <p class="resource-card-copy">Used to support our makerspace milestones.</p>
+        </a>
+        <!-- TODO: Confirm how Class CrunchLabs is used. More resources to come. -->
+      </div>
+    </section>
+
+    <section class="section" id="student-work" aria-labelledby="student-work-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">FROM OUR STUDENTS</p>
+          <h2 id="student-work-title">Student Work</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+          <p class="section-intro">Soon you'll see projects, lessons, and videos made by our students.</p>
+        </div>
+        <div class="student-work-grid">
+          <article class="card student-work-card">
+            <div class="student-video-placeholder" role="img" aria-label="Student video coming soon">
+              <span class="student-video-play" aria-hidden="true">▶</span>
+              <span>Student video coming soon</span>
+            </div>
+          </article>
+          <article class="card student-work-card">
+            <div class="student-video-placeholder" role="img" aria-label="Student video coming soon">
+              <span class="student-video-play" aria-hidden="true">▶</span>
+              <span>Student video coming soon</span>
+            </div>
+          </article>
+          <article class="card student-work-card">
+            <div class="student-video-placeholder" role="img" aria-label="Student video coming soon">
+              <span class="student-video-play" aria-hidden="true">▶</span>
+              <span>Student video coming soon</span>
+            </div>
+          </article>
+        </div>
+        <!-- TODO: Add student work only with written parental consent. -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- TODO: Replace the text wordmark with the finished school logo when available. -->
+        <a class="wordmark wordmark-footer" href="index.html" aria-label="Singh &amp; Kaur Private School home">
+          <span class="wordmark-name">Singh &amp; Kaur</span>
+          <span class="wordmark-subtitle">PRIVATE SCHOOL</span>
+        </a>
+        <nav class="footer-navigation" aria-label="Footer navigation">
+          <a href="about.html" style="min-width: 44px;">About Us</a>
+          <a href="programs.html" aria-current="page" style="min-width: 44px;">Programs</a>
+          <a href="index.html#events" style="min-width: 44px;">Events</a>
+          <a href="index.html#faq" style="min-width: 44px;">FAQ</a>
+          <a href="index.html#contact" style="min-width: 44px;">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Singh &amp; Kaur Private School. All rights reserved.</p>
+        <p>Riverside, California · Opening Fall 2027</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
