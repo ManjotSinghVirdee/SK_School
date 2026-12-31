@@ -1,5 +1,50 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#site-navigation");
+const eventsTrigger = document.querySelector(".nav-events-trigger");
+const eventsMenuItem = document.querySelector(".nav-events");
+const hoverableEvents = window.matchMedia("(min-width: 760px) and (hover: hover) and (pointer: fine)");
+let eventsCloseTimer;
+let eventsOpenedByHover = false;
+const isLocalSpeechPageAvailable = location.hostname === "localhost"
+  || location.hostname === "127.0.0.1"
+  || location.protocol === "file:";
+
+document.querySelectorAll(".local-speech-link").forEach((link) => {
+  link.hidden = !isLocalSpeechPageAvailable;
+});
+
+const setEventsDropdown = (open) => {
+  if (!eventsTrigger || !eventsMenuItem) return;
+  window.clearTimeout(eventsCloseTimer);
+  if (!open) eventsOpenedByHover = false;
+  eventsTrigger.setAttribute("aria-expanded", String(open));
+  eventsMenuItem.classList.toggle("is-open", open);
+};
+
+if (eventsTrigger && eventsMenuItem) {
+  eventsTrigger.addEventListener("click", () => {
+    if (eventsOpenedByHover) {
+      eventsOpenedByHover = false;
+      setEventsDropdown(true);
+      return;
+    }
+    setEventsDropdown(eventsTrigger.getAttribute("aria-expanded") !== "true");
+  });
+
+  eventsMenuItem.addEventListener("mouseenter", () => {
+    if (hoverableEvents.matches) {
+      eventsOpenedByHover = eventsTrigger.getAttribute("aria-expanded") !== "true";
+      setEventsDropdown(true);
+    }
+  });
+
+  eventsMenuItem.addEventListener("mouseleave", () => {
+    if (hoverableEvents.matches) {
+      eventsOpenedByHover = false;
+      eventsCloseTimer = window.setTimeout(() => setEventsDropdown(false), 150);
+    }
+  });
+}
 
 if (menuButton && navigation) {
   const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
@@ -13,24 +58,44 @@ if (menuButton && navigation) {
   menuButton.addEventListener("click", () => setMenu(!isOpen()));
 
   navigation.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenu(false);
+    if (event.target.closest("a")) {
+      setEventsDropdown(false);
+      setMenu(false);
+    }
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isOpen()) {
-      setMenu(false);
-      menuButton.focus();
+    if (event.key === "Escape") {
+      if (eventsTrigger?.getAttribute("aria-expanded") === "true") {
+        setEventsDropdown(false);
+        eventsTrigger.focus();
+      } else if (isOpen()) {
+        setMenu(false);
+        menuButton.focus();
+      }
     }
   });
 
   document.addEventListener("click", (event) => {
+    if (
+      eventsTrigger
+      && eventsMenuItem
+      && eventsTrigger.getAttribute("aria-expanded") === "true"
+      && !eventsMenuItem.contains(event.target)
+    ) {
+      setEventsDropdown(false);
+    }
     if (isOpen() && !navigation.contains(event.target) && !menuButton.contains(event.target)) {
+      setEventsDropdown(false);
       setMenu(false);
     }
   });
 
   window.matchMedia("(min-width: 1000px)").addEventListener("change", (e) => {
-    if (e.matches) setMenu(false);
+    if (e.matches) {
+      setEventsDropdown(false);
+      setMenu(false);
+    }
   });
 }
 

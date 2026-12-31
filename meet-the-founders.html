@@ -35,13 +35,20 @@
       </button>
 
       <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
-        <a href="about.html">About Us</a>
+        <a href="index.html">Home</a>
+        <div class="nav-events">
+          <button class="nav-events-trigger" type="button" aria-expanded="false" aria-controls="events-submenu" aria-current="page">Events</button>
+          <div class="events-dropdown" id="events-submenu">
+            <a href="index.html#events">Road to Opening</a>
+            <a href="meet-the-founders.html">Meet the Founders &amp; Teachers</a>
+            <a href="a-day-at-singh-and-kaur.html">A Day at Singh &amp; Kaur</a>
+            <a href="summer-preview-week.html">Summer Preview Week</a>
+          </div>
+        </div>
         <a href="programs.html">Programs</a>
-        <a href="index.html#events">Events</a>
+        <a href="about.html">About Us</a>
         <a href="join.html">How to Join</a>
-        <a href="index.html#faq">FAQ</a>
         <a href="index.html#contact">Contact</a>
-        <a class="button button--primary nav-preregister" href="index.html#preregister">Preregister</a>
       </nav>
     </div>
   </header>
@@ -148,6 +155,58 @@
       </div>
     </section>
 
+    <!-- TODO: Review financials before sharing publicly. -->
+    <section class="section financials-section" aria-labelledby="financials-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">WHAT IT TAKES TO OPEN</p>
+          <h2 id="financials-title">Rough Financials</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+          <p class="financial-note">Early planning estimates only. These will change as plans develop.</p>
+        </div>
+        <div class="financial-table-wrap" role="region" aria-label="Estimated yearly cost by scenario" tabindex="0">
+          <table class="financial-table">
+            <caption>Estimated yearly cost by scenario</caption>
+            <thead>
+              <tr>
+                <th scope="col">Scenario</th>
+                <th scope="col">Yearly cost</th>
+                <th scope="col">Per student (20)</th>
+                <th scope="col">Per student (30)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A. Lean: 1 hired teacher, 1 aide, shared space</th>
+                <td>~$174,000</td>
+                <td>~$8,700</td>
+                <td>~$5,800</td>
+              </tr>
+              <tr>
+                <th scope="row">B. 2 teachers, 1 aide, shared space</th>
+                <td>~$252,000</td>
+                <td>~$12,600</td>
+                <td>~$8,400</td>
+              </tr>
+              <tr>
+                <th scope="row">C. 2 teachers, 1 aide, commercial lease (low)</th>
+                <td>~$291,000</td>
+                <td>~$14,550</td>
+                <td>~$9,700</td>
+              </tr>
+              <tr>
+                <th scope="row">D. 2 teachers, 1 aide, commercial lease (high)</th>
+                <td>~$343,500</td>
+                <td>~$17,175</td>
+                <td>~$11,450</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="financial-note">Assumes $65,000 per teacher, $40,000 per aide, 20% for payroll taxes and benefits, about 2,500 sq ft of space, $30,000 a year for other costs, and founders unpaid in year one.</p>
+      </div>
+    </section>
+
     <section class="section" id="register" aria-labelledby="register-title">
       <div class="section-inner">
         <div class="section-heading">
@@ -178,12 +237,13 @@
           <span class="wordmark-subtitle">PRIVATE SCHOOL</span>
         </a>
         <nav class="footer-navigation" aria-label="Footer navigation">
-          <a href="about.html" style="min-width: 44px;">About Us</a>
+          <a href="index.html" style="min-width: 44px;">Home</a>
+          <a href="index.html#events" aria-current="page" style="min-width: 44px;">Events</a>
           <a href="programs.html" style="min-width: 44px;">Programs</a>
-          <a href="index.html#events" style="min-width: 44px;">Events</a>
+          <a href="about.html" style="min-width: 44px;">About Us</a>
           <a href="join.html" style="min-width: 44px;">How to Join</a>
-          <a href="index.html#faq" style="min-width: 44px;">FAQ</a>
           <a href="index.html#contact" style="min-width: 44px;">Contact</a>
+          <a class="local-speech-link" href="speech.html" hidden style="min-width: 44px;">Speech (local)</a>
         </nav>
       </div>
       <div class="footer-bottom">
