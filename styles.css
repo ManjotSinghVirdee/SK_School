@@ -196,6 +196,7 @@ iframe {
 
 .nav-events {
   position: relative;
+  color: var(--text);
 }
 
 .nav-events-trigger {
@@ -203,15 +204,18 @@ iframe {
   min-height: 44px;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.65rem 0.25rem;
+  font: inherit;
+  color: inherit;
+  background: none;
   border: 0;
-  background: transparent;
-  color: var(--text);
+  padding: 0.65rem 0.25rem;
+  margin: 0;
   cursor: pointer;
-  font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: inherit;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .nav-events-trigger:hover {
@@ -1374,11 +1378,12 @@ h3 {
   .events-dropdown {
     position: absolute;
     z-index: 12;
-    top: calc(100% + 0.5rem);
-    right: 0;
+    top: 100%;
+    left: 0;
     display: grid;
     min-width: 290px;
     max-width: calc(100vw - 2rem);
+    margin: 0;
     padding: 1rem;
     border-radius: 8px;
     background: var(--white);

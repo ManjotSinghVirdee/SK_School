@@ -41,7 +41,17 @@ if (eventsTrigger && eventsMenuItem) {
   eventsMenuItem.addEventListener("mouseleave", () => {
     if (hoverableEvents.matches) {
       eventsOpenedByHover = false;
-      eventsCloseTimer = window.setTimeout(() => setEventsDropdown(false), 150);
+      eventsCloseTimer = window.setTimeout(() => {
+        if (!eventsMenuItem.contains(document.activeElement)) {
+          setEventsDropdown(false);
+        }
+      }, 150);
+    }
+  });
+
+  eventsMenuItem.addEventListener("focusout", (event) => {
+    if (!eventsMenuItem.contains(event.relatedTarget)) {
+      setEventsDropdown(false);
     }
   });
 }
@@ -91,12 +101,18 @@ if (menuButton && navigation) {
     }
   });
 
-  window.matchMedia("(min-width: 1000px)").addEventListener("change", (e) => {
+  const desktopNavigation = window.matchMedia("(min-width: 1000px)");
+  const handleDesktopNavigationChange = (e) => {
     if (e.matches) {
       setEventsDropdown(false);
       setMenu(false);
     }
-  });
+  };
+  if (desktopNavigation.addEventListener) {
+    desktopNavigation.addEventListener("change", handleDesktopNavigationChange);
+  } else {
+    desktopNavigation.addListener(handleDesktopNavigationChange);
+  }
 }
 
 document.querySelectorAll("[data-unavailable-link]").forEach((link) => {
